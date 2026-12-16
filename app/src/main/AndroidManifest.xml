@@ -35,6 +35,25 @@
                 <data android:scheme="file" />
                 <data android:mimeType="text/calendar" />
             </intent-filter>
+            <!-- Another app asks to add an event (the standard request of Android), with or without the address of the calendar -->
+            <intent-filter>
+                <action android:name="android.intent.action.INSERT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="vnd.android.cursor.dir/event" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.INSERT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:host="com.android.calendar" />
+                <data android:pathPrefix="/events" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.INSERT" />
+                <action android:name="android.intent.action.EDIT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="vnd.android.cursor.item/event" />
+            </intent-filter>
             <!-- An .ics file shared to the app -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />

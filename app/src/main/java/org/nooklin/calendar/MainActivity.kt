@@ -38,6 +38,7 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) {
             LaunchRequest.from(intent)
             ImportRequest.from(intent)
+            EventRequest.from(intent)
             // A new start always begins locked
             AppLock.reset()
         }
@@ -101,5 +102,6 @@ class MainActivity : ComponentActivity() {
         setIntent(intent)
         LaunchRequest.from(intent)
         ImportRequest.from(intent)
+        EventRequest.from(intent)
     }
 }

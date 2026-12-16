@@ -236,12 +236,13 @@ fun EventEditorScreen(
             else -> firstStart.plusHours(1)
         }
     }
-    val firstAllDay = source?.allDay ?: false
-    val firstRule = remember { viewOf(source?.rrule) }
+    val prefill = target.prefill
+    val firstAllDay = source?.allDay ?: prefill?.allDay ?: false
+    val firstRule = remember { viewOf(source?.rrule ?: prefill?.rrule) }
 
-    var title by rememberSaveable { mutableStateOf(source?.title ?: "") }
-    var location by rememberSaveable { mutableStateOf(source?.location ?: "") }
-    var notes by rememberSaveable { mutableStateOf(source?.notes ?: "") }
+    var title by rememberSaveable { mutableStateOf(source?.title ?: prefill?.title ?: "") }
+    var location by rememberSaveable { mutableStateOf(source?.location ?: prefill?.location ?: "") }
+    var notes by rememberSaveable { mutableStateOf(source?.notes ?: prefill?.notes ?: "") }
     var allDay by rememberSaveable { mutableStateOf(firstAllDay) }
     var calendarId by rememberSaveable {
         mutableStateOf(source?.calendarId ?: calendars.firstOrNull { it.visible }?.id ?: calendars.firstOrNull()?.id ?: 0L)

@@ -33,6 +33,7 @@ import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import java.time.LocalDate
+import org.nooklin.calendar.EventRequest
 import org.nooklin.calendar.ImportRequest
 import org.nooklin.calendar.LaunchRequest
 import org.nooklin.calendar.data.local.AppThemeMode
@@ -133,6 +134,20 @@ fun NooklinCalendarApp() {
             dashboard = false
             savedRoute = Route.CALENDAR
             LaunchRequest.epochDay = null
+        }
+    }
+
+    // Another app asks to add an event: the editor opens with what that app filled in
+    val externalEvent = EventRequest.pending
+    LaunchedEffect(externalEvent) {
+        if (externalEvent != null) {
+            val result = externalEvent.toResult(clock.zone)
+            val day = result.start?.toLocalDate() ?: selectedDate
+            dashboard = false
+            calendarsOpen = false
+            selectedEpochDay = day.toEpochDay()
+            openEditor(EditorTarget(null, false, day, result.start, result.end, result.prefill))
+            EventRequest.pending = null
         }
     }
 
@@ -256,7 +271,8 @@ fun NooklinCalendarApp() {
                         }
                         Route.EDITOR -> editorTarget?.let { editing ->
                             val calendars by viewModel.calendars.collectAsStateWithLifecycle()
-                            EventEditorScreen(
+                            // A new request of another app while the editor is open starts the editor again
+                            androidx.compose.runtime.key(editing) { EventEditorScreen(
                                 target = editing,
                                 clock = clock,
                                 calendars = calendars.filter { it.sourceUrl == null },
@@ -270,7 +286,7 @@ fun NooklinCalendarApp() {
                                 onSuggest = { typed -> viewModel.suggestionFor(typed) },
                                 askLocation = askLocation,
                                 onStopAskingLocation = { viewModel.setAskLocation(false) }
-                            )
+                            ) }
                         }
                         Route.SEARCH -> SearchScreen(
                             viewModel = viewModel,

@@ -24,6 +24,9 @@ import androidx.compose.ui.unit.dp
 private class ChangelogVersion(val version: String, val lines: List<String>)
 
 private val CHANGELOG = listOf(
+    ChangelogVersion("1.0.3", listOf(
+        "Other apps can add an event to the calendar: the editor opens with what the other app filled in, and nothing is saved until you save it."
+    )),
     ChangelogVersion("1.0.2", listOf(
         "Backup and restore in Settings > Import and export: one encrypted file with your calendars, events, CalDAV accounts, link calendars and settings.",
         "You choose what goes in and protect the file with a password or a 6-digit PIN.",
